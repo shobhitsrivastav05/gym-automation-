@@ -9,9 +9,17 @@ const __dirname = path.dirname(__filename);
 let memoryServer = null;
 
 export async function connectDB() {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ironpulse_gym';
+  const envUri = (process.env.MONGODB_URI || '').trim();
+  const uri = envUri || 'mongodb://127.0.0.1:27017/ironpulse_gym';
   const allowFallback =
-    !process.env.RENDER && process.env.ALLOW_MEMORY_DB_FALLBACK !== 'false';
+    process.env.ALLOW_MEMORY_DB_FALLBACK === 'true' ||
+    (!process.env.RENDER && process.env.ALLOW_MEMORY_DB_FALLBACK !== 'false');
+
+  if (process.env.RENDER && !envUri && !allowFallback) {
+    throw new Error(
+      'MONGODB_URI is not set in Render Environment Variables. Add your MongoDB Atlas URI as MONGODB_URI (or set ALLOW_MEMORY_DB_FALLBACK=true for temporary demo storage).'
+    );
+  }
 
   try {
     await mongoose.connect(uri, {
