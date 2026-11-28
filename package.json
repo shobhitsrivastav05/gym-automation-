@@ -3,11 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "description": "Full-stack Gym Management System (React, Node.js, Express, MongoDB)",
+  "engines": {
+    "node": ">=20 <23"
+  },
   "scripts": {
     "dev": "concurrently -n API,WEB -c red,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "server": "npm run dev --prefix server",
     "client": "npm run dev --prefix client",
     "build": "npm run build --prefix client",
+    "build:render": "npm ci --prefix server --omit=dev --ignore-scripts && npm ci --prefix client --include=dev && npm run build --prefix client",
     "start": "npm run start --prefix server"
   },
   "devDependencies": {

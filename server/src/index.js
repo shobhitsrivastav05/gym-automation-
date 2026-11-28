@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDB, disconnectDB } from './config/db.js';
@@ -20,12 +21,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const HOST = process.env.HOST || '127.0.0.1';
+const isCloudOrProd = Boolean(process.env.RENDER || process.env.NODE_ENV === 'production');
+const HOST = isCloudOrProd ? '0.0.0.0' : process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT) || 5000;
 
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
+    contentSecurityPolicy: false,
   })
 );
 app.use(
@@ -54,6 +57,18 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/trainers', trainerRoutes);
 app.use('/api/reports', reportRoutes);
+
+// Serve built React frontend in production / single-service deployments
+const clientDistPath = path.resolve(__dirname, '../../client/dist');
+if (fs.existsSync(path.join(clientDistPath, 'index.html'))) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+}
 
 app.use((err, _req, res, _next) => {
   console.error('[Server Error]', err);
