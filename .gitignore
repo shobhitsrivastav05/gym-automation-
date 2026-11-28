@@ -1,0 +1,7 @@
+node_modules/
+dist/
+server/.mongo-data/
+server/.mongo-bin/
+server/uploads/
+.env
+*.log

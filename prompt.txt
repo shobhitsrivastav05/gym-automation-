@@ -1,0 +1,145 @@
+Create a modern, professional, responsive Gym Management System Website that helps gym owners manage their gym members, memberships, payments, attendance, trainers, and other gym activities.
+1. Dashboard
+Create an attractive admin dashboard displaying:
+
+* Total registered members.
+* Active members.
+* Expired memberships.
+* New members this month.
+* Today's attendance.
+* Total monthly revenue.
+* Pending payments.
+* Membership expiration alerts.
+* Charts showing monthly revenue and member growth.
+
+2. Member Management
+Create a complete member management section.
+The admin should be able to:
+
+* Add new members.
+* View all registered members.
+* Edit member details.
+* Delete member records.
+* Search members by name, phone number, or membership ID.
+* Filter members by active, inactive, and expired status.
+
+Each member should have the following details:
+
+* Member ID (automatically generated).
+* Full name.
+* Profile photo.
+* Mobile number.
+* Email address.
+* Gender.
+* Date of birth.
+* Address.
+* Joining date.
+* Membership plan.
+* Membership start date.
+* Membership expiry date.
+* Monthly membership fee.
+* Payment status.
+* Emergency contact.
+
+3. Membership Management
+Create different membership plans:
+
+* 1 Month Plan.
+* 3 Months Plan.
+* 6 Months Plan.
+* 12 Months Plan.
+* Custom Membership Plan.
+
+Features:
+
+* Assign membership plans to members.
+* Automatically calculate expiry dates.
+* Renew memberships.
+* Display upcoming membership expirations.
+* Automatically mark expired memberships.
+
+4. Payment Management
+Create a payment management section with:
+
+* Member name and ID.
+* Payment amount.
+* Payment date.
+* Payment method (Cash, UPI, Card, Online).
+* Payment status (Paid, Pending, Partial).
+* Payment history.
+* Remaining balance.
+* Downloadable payment receipts.
+* Monthly and yearly revenue reports.
+
+5. Attendance Management
+Create an attendance tracking system.
+Features:
+
+* Mark member attendance.
+* Record check-in and check-out times.
+* View daily attendance.
+* View monthly attendance reports.
+* Search attendance by member name.
+* Display total attendance for each member.
+
+6. Trainer Management
+Create a trainer management section:
+
+* Add trainers.
+* Trainer name and contact details.
+* Specialization.
+* Salary.
+* Assigned members.
+* Trainer availability.
+* Edit and delete trainer records.
+
+7. Reports
+Generate reports for:
+
+* Total members.
+* Active and expired members.
+* Monthly new registrations.
+* Daily attendance.
+* Monthly revenue.
+* Pending payments.
+* Membership renewals.
+
+Allow exporting reports as PDF and Excel files.
+8. Admin Login and Security
+Create a secure login system with:
+
+* Admin email and password.
+* Forgot password.
+* Logout functionality.
+* Protected admin dashboard.
+* Role-based access if multiple staff accounts are added.
+
+9. Design and User Interface
+Use a modern, premium gym-themed design.
+Design requirements:
+
+* Dark black background with red accent colors.
+* Clean and professional dashboard.
+* Modern sidebar navigation.
+* Responsive design for desktop, tablet, and mobile.
+* Attractive cards, tables, charts, and buttons.
+* Smooth animations and hover effects.
+* Easy-to-use interface.
+
+10. Technical Requirements
+
+* Build a fully functional website, not just a static UI.
+* Use React for the frontend.
+* Use Node.js and Express for the backend.
+* Use MongoDB for database storage.
+* Implement proper CRUD operations.
+* Add form validation.
+* Store all member records permanently in the database.
+* Implement authentication and authorization.
+* Ensure all buttons and features work correctly.
+* Use reusable components and clean code.
+
+Important:
+The main purpose of this website is to maintain all gym member records digitally and make gym management easier.
+The admin should be able to manage members, track their membership plans, monitor payments, check attendance, and view reports from one centralized dashboard.
+Make the website professional, fast, user-friendly, and production-ready.
